@@ -1,0 +1,4 @@
+densite_pustules <= 0.1843
+|   -> saine (n=323, p1=0.01)
+densite_pustules >  0.1843
+|   -> malade (n=317, p1=1.00)
