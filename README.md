@@ -44,9 +44,33 @@ python max_minority.py
 # Part 3 - train / compare the 4 models, save the deployed model
 python train_models.py                          # writes results/ and models/model.pkl
 
+# Part 4 - web app for field technicians
+streamlit run app.py                            # http://localhost:8501
+
 # Tests
 python -m pytest
 ```
+
+## Web app (Part 4)
+
+`streamlit run app.py` opens a page with two tabs:
+
+- **Diagnostic**: upload a leaf photo (`.png`, `.jpg`, `.jpeg`). The app shows
+  the photo, extracts `pct_rouille`, `rugosite` and `densite_pustules` with the
+  Part 1 functions, and loads `models/model.pkl` with `pickle.load` to predict.
+  The result appears as a red alert "ATTENTION : Feuille Malade (Rouille
+  détectée)" or a green "Feuille Saine" message. An expander shows the rust
+  pixels that were detected.
+- **Historique**: every analysed image is copied into `uploads/` (with
+  `uploads/history.json`). A gallery built with `st.columns` shows the
+  thumbnails with their diagnosis. The sidebar can empty it.
+
+The sidebar slider sets the alert threshold on P(malade). Lowering it misses
+fewer sick leaves, at the cost of more false alarms (see `ANALYSIS.md`).
+
+| Diagnostic | Historique |
+|---|---|
+| ![](results/app_diagnostic.png) | ![](results/app_historique.png) |
 
 ## Project structure
 
@@ -60,3 +84,6 @@ python -m pytest
 | `train_models.py` | Part 3: comparison with scikit-learn, hyperparameters, importance |
 | `ANALYSIS.md` | Part 3: results and answers to the questions |
 | `models/model.pkl` | model used by the app (scikit-learn random forest) |
+| `diagnosis.py` | Part 4: image → features → prediction, `uploads/` history |
+| `app.py` | Part 4: Streamlit app |
+| `tests/` | tests of the 4 parts (`python -m pytest`) |
